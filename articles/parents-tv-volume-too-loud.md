@@ -3,8 +3,8 @@ title: "テレビの音がうるさい親への対策5つ｜受診の目安と�
 slug: parents-tv-volume-too-loud
 publishedAt: "2026-12-16"
 excerpt: "親のテレビの音がうるさいときは、聞こえの確認と受診の検討が先です。手元スピーカー・ヘッドホン・補聴器の選び方と、親を傷つけない伝え方まで解説します。"
-heroImage: /images/articles/parents-tv-volume-too-loud/01-hero.jpg
-heroImageAlt: "実家の居間で大きな音を出すテレビと、テレビの音がうるさい親への5つの対策という文字"
+heroImage: /images/articles/parents-tv-volume-too-loud/01-hero-photo.jpg
+heroImageAlt: "テレビに向けてリモコンを持つ高齢の親の手元の写真に「親のテレビの音がうるさい！今日からできる対策5つ」の文字"
 categories:
   - 高齢者便利グッズ
 ---
