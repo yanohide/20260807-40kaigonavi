@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PostCard } from "@/components/PostCard";
+import { VideoCard } from "@/components/VideoCard";
 import { getPostsByCategory } from "@/lib/posts";
+import { getAllVideos } from "@/lib/videos";
 import {
   getAllHubSlugs,
   getHubBySlug,
@@ -44,6 +46,7 @@ export default async function HubPage({ params }: Props) {
   }
 
   const posts = getPostsByCategory(hub.category);
+  const videos = hub.slug === "videos" ? getAllVideos() : [];
 
   return (
     <div className="page-shell page-shell--wide">
@@ -62,20 +65,33 @@ export default async function HubPage({ params }: Props) {
         </p>
       </header>
 
-      <section className="mt-10">
-        <h2 className="section-heading">このコーナーの記事</h2>
-        {posts.length === 0 ? (
-          <p className="tracking-[0.06em] text-[var(--color-muted)]">
-            「{hub.title}」の記事は準備中です。
-          </p>
-        ) : (
+      {videos.length > 0 ? (
+        <section className="mt-10">
+          <h2 className="section-heading">動画一覧</h2>
           <div className="post-card-grid">
-            {posts.map((post) => (
-              <PostCard key={post._id} post={post} />
+            {videos.map((video) => (
+              <VideoCard key={video.youtubeId} video={video} />
             ))}
           </div>
-        )}
-      </section>
+        </section>
+      ) : null}
+
+      {posts.length > 0 || videos.length === 0 ? (
+        <section className="mt-10">
+          <h2 className="section-heading">このコーナーの記事</h2>
+          {posts.length === 0 ? (
+            <p className="tracking-[0.06em] text-[var(--color-muted)]">
+              「{hub.title}」の記事は準備中です。
+            </p>
+          ) : (
+            <div className="post-card-grid">
+              {posts.map((post) => (
+                <PostCard key={post._id} post={post} />
+              ))}
+            </div>
+          )}
+        </section>
+      ) : null}
     </div>
   );
 }
