@@ -1,4 +1,4 @@
-/** Sanity の date / datetime を JST 基準で安定表示（SSR/CSR 差分を避ける） */
+/** 日付 を JST 基準で安定表示（SSR/CSR 差分を避ける） */
 export function formatDateJa(value?: string): string {
   if (!value) return "";
 

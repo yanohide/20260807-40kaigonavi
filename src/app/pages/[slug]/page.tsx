@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { PostCard, type PostCardItem } from "@/components/PostCard";
+import { PostCard } from "@/components/PostCard";
+import { getPostsByCategory } from "@/lib/posts";
 import {
   getAllHubSlugs,
   getHubBySlug,
-  HUB_IMPL,
 } from "@/lib/siteStructure";
-import { sanityFetch } from "@/sanity/lib/client";
-import { POSTS_BY_CATEGORY_QUERY } from "@/sanity/lib/queries";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -45,17 +43,7 @@ export default async function HubPage({ params }: Props) {
     );
   }
 
-  const posts = await sanityFetch<PostCardItem[]>({
-    query: POSTS_BY_CATEGORY_QUERY,
-    params: { category: hub.category },
-    revalidate: false,
-    fallback: [],
-  });
-
-  const intro =
-    HUB_IMPL === "A"
-      ? hub.intro
-      : hub.intro; /* B の場合は将来 Sanity Page から取得 */
+  const posts = getPostsByCategory(hub.category);
 
   return (
     <div className="page-shell page-shell--wide">
@@ -70,7 +58,7 @@ export default async function HubPage({ params }: Props) {
         <p className="hub-eyebrow">カテゴリ · {hub.category}</p>
         <h1 className="article-title mt-2">{hub.title}</h1>
         <p className="hub-intro tracking-[0.06em] leading-[1.7] text-[var(--color-muted)]">
-          {intro}
+          {hub.intro}
         </p>
       </header>
 
@@ -78,8 +66,7 @@ export default async function HubPage({ params }: Props) {
         <h2 className="section-heading">このコーナーの記事</h2>
         {posts.length === 0 ? (
           <p className="tracking-[0.06em] text-[var(--color-muted)]">
-            まだ「{hub.category}」カテゴリの記事がありません。Studio で Post の
-            categories に「{hub.category}」を付けて Publish すると、ここにカードが表示されます。
+            「{hub.title}」の記事は準備中です。
           </p>
         ) : (
           <div className="post-card-grid">

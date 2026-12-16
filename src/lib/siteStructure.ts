@@ -13,8 +13,6 @@ export type HubDef = {
 
 export const SITE_NAME = "40歳からの介護ナビ";
 
-export const HUB_IMPL = "A" as const;
-
 /** WordPress sonocafe.xyz のカテゴリに対応 */
 export const HUBS: HubDef[] = [
   {
@@ -57,6 +55,14 @@ export const HUBS: HubDef[] = [
     intro:
       "実家の片付け・売却・空き家管理など、実家じまいの進め方をまとめています。",
   },
+  {
+    key: "HUB_6",
+    title: "動画",
+    slug: "videos",
+    category: "動画",
+    intro:
+      "介護や老後のお金について、動画でわかりやすく解説したコンテンツの入り口です。",
+  },
 ];
 
 export const STATIC_PAGES = {
@@ -81,6 +87,7 @@ export const GLOBAL_NAV = [
   { label: "高齢者見守り", href: "/pages/elderly-monitoring" },
   { label: "老人ホーム選び", href: "/pages/nursing-home" },
   { label: "介護の悩み", href: "/pages/care-worries" },
+  { label: "動画", href: "/pages/videos" },
 ] as const;
 
 export function getHubBySlug(slug: string): HubDef | undefined {

@@ -2,6 +2,7 @@
 title: "【老後のお金】老人ホームの費用が高い！安くするための６つの対策"
 slug: nursinghome-expensive
 publishedAt: "2025-05-06"
+updatedAt: "2026-10-05"
 excerpt: "老人ホーム費用の相場・内訳から、費用を抑える具体策と納得して選ぶポイントを解説。"
 heroImage: /images/articles/nursinghome-expensive/01-1.jpg
 heroImageAlt: "老人ホームの費用"

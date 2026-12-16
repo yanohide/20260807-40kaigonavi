@@ -1,36 +1,15 @@
 import type { MetadataRoute } from "next";
 
+import { getAllPosts } from "@/lib/posts";
 import { getAllHubSlugs } from "@/lib/siteStructure";
 import { getSiteUrl } from "@/lib/siteUrl";
-import { sanityFetch } from "@/sanity/lib/client";
-import { SITEMAP_POSTS_QUERY } from "@/sanity/lib/queries";
-
-type SitemapPost = {
-  slug: string;
-  publishedAt?: string | null;
-  _updatedAt?: string | null;
-};
 
 function absoluteUrl(path: string): string {
   return new URL(path, getSiteUrl()).toString();
 }
 
-function toLastModified(iso?: string | null): Date {
-  if (iso) {
-    const parsed = new Date(iso);
-    if (!Number.isNaN(parsed.getTime())) {
-      return parsed;
-    }
-  }
-  return new Date();
-}
-
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const posts = await sanityFetch<SitemapPost[]>({
-    query: SITEMAP_POSTS_QUERY,
-    revalidate: false,
-    fallback: [],
-  });
+export default function sitemap(): MetadataRoute.Sitemap {
+  const posts = getAllPosts();
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
@@ -47,8 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const postPages: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: absoluteUrl(`/posts/${post.slug}`),
-    lastModified: toLastModified(post._updatedAt ?? post.publishedAt),
+    url: absoluteUrl(`/posts/${post.slug.current}`),
+    lastModified: new Date(post.updatedAt),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

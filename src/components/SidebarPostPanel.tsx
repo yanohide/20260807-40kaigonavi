@@ -1,16 +1,12 @@
 import Link from "next/link";
 
-import { localSrcOf, urlForImage } from "@/sanity/lib/image";
+import { imageSrc, type LocalImage } from "@/lib/image";
 
 export type SidebarPostItem = {
   _id: string;
   title: string;
   slug: { current: string };
-  heroImage?: {
-    asset?: { _ref?: string };
-    src?: string;
-    alt?: string;
-  } | null;
+  heroImage?: LocalImage | null;
 };
 
 type SidebarPostPanelProps = {
@@ -33,10 +29,7 @@ export function SidebarPostPanel({
       <h2 className="section-heading">{title}</h2>
       <ul className="sidebar-post-list">
         {posts.map((post) => {
-          const imageUrl = post.heroImage
-            ? (localSrcOf(post.heroImage) ??
-              urlForImage(post.heroImage)?.width(320).height(180).url())
-            : null;
+          const imageUrl = imageSrc(post.heroImage);
 
           return (
             <li key={post._id}>

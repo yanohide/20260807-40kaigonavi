@@ -16,7 +16,7 @@ import { TitledFrame } from "@/components/blocks/TitledFrame";
 import { PortableLink } from "@/components/portableText/PortableLink";
 import { toHeadingId } from "@/lib/headingId";
 import { shouldHideStandaloneAppIconImage } from "@/lib/promoteAppReachBlocks";
-import { urlForImage } from "@/sanity/lib/image";
+import { imageSrc } from "@/lib/image";
 
 /**
  * 記事本文および装飾ブロック内のリッチテキストで共通して使う
@@ -90,18 +90,7 @@ export const basePortableComponents: PortableTextComponents = {
   types: {
     image: ({ value }) => {
       const alt = (value?.alt as string) || "";
-      // /images/... のようなサイト内ローカルパス（public 配下）は
-      // Sanity アセットを経由せず、そのまま Next/Image で最適化配信する。
-      const localSrc =
-        typeof value?.src === "string" && value.src.startsWith("/")
-          ? value.src
-          : null;
-      const externalSrc =
-        typeof value?.src === "string" && /^https?:\/\//i.test(value.src)
-          ? value.src
-          : null;
-      const sanitySrc = urlForImage(value)?.width(1200).url() ?? null;
-      const src = localSrc || sanitySrc || externalSrc;
+      const src = imageSrc(value);
       if (!src) return null;
 
       // アフィリエイト計測ピクセル等は表示しない
@@ -109,71 +98,31 @@ export const basePortableComponents: PortableTextComponents = {
         return null;
       }
 
-      // 小さい装飾イラスト（吹き出しアイコン等）を全幅で拡大しない
-      const asset = (
-        value as {
-          asset?: {
-            originalFilename?: string;
-            metadata?: { dimensions?: { width?: number; height?: number } };
-          };
-        }
-      )?.asset;
-      const file = String(asset?.originalFilename || src);
-      const w = Number(asset?.metadata?.dimensions?.width) || 0;
-      const h = Number(asset?.metadata?.dimensions?.height) || 0;
-      if (w > 0 && h > 0 && w <= 200 && h <= 200) return null;
+      // 小さい装飾イラスト（吹き出しアイコン等）を全幅で表示しない
       if (
-        /-150x150\./i.test(file) ||
-        /(?:^|\/)(?:kaisya_|fukidashi|questioner-)/i.test(file)
+        /-150x150\./i.test(src) ||
+        /(?:^|\/)(?:kaisya_|fukidashi|questioner-)/i.test(src)
       ) {
         return null;
       }
       if (shouldHideStandaloneAppIconImage(value)) return null;
 
-      const intrinsicW = w > 0 ? w : 1200;
-      const intrinsicH = h > 0 ? h : 675;
-      const requestW = w > 0 ? Math.min(w, 1200) : 1200;
-      const optimizedSrc =
-        localSrc || (urlForImage(value)?.width(requestW).url() ?? sanitySrc);
-
-      // 狭い画像・縦長スクショは実寸。章アイキャッチ等は本文幅100%。
-      const useNaturalSize =
-        (w > 0 && w < 480) ||
-        (w > 0 && h > 0 && w <= 600 && h > w * 1.2);
-      const imgClassName = useNaturalSize
-        ? "figure-img--natural mx-auto block h-auto w-auto max-w-full"
-        : "mx-auto block h-auto w-full max-w-full";
+      const imgProps = {
+        src,
+        alt,
+        width: 1200,
+        height: 675,
+        className: "mx-auto block h-auto w-full max-w-full",
+        style: { width: "100%", height: "auto" },
+      };
 
       return (
         <figure className="my-8">
-          {optimizedSrc ? (
-            <Image
-              src={optimizedSrc}
-              alt={alt}
-              width={intrinsicW}
-              height={intrinsicH}
-              sizes="(max-width: 42rem) 100vw, 42rem"
-              className={imgClassName}
-              style={
-                useNaturalSize
-                  ? undefined
-                  : { width: "100%", height: "auto" }
-              }
-            />
+          {src.startsWith("/") ? (
+            <Image {...imgProps} alt={alt} sizes="(max-width: 42rem) 100vw, 42rem" />
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element -- WP/外部 URL（Sanity asset 未登録）
-            <img
-              src={src}
-              alt={alt}
-              width={intrinsicW}
-              height={intrinsicH}
-              className={imgClassName}
-              style={
-                useNaturalSize
-                  ? undefined
-                  : { width: "100%", height: "auto" }
-              }
-            />
+            // eslint-disable-next-line @next/next/no-img-element -- 外部 URL
+            <img {...imgProps} alt={alt} />
           )}
         </figure>
       );

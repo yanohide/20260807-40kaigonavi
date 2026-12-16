@@ -2,6 +2,7 @@
 title: "【セルフチェック】介護うつとは？効果的な治療法からセルフケアまで"
 slug: care-depression
 publishedAt: "2025-06-15"
+updatedAt: "2026-10-05"
 excerpt: "介護うつのセルフチェックから専門医相談、家族への協力依頼、サービス活用まで具体的な改善方法を解説。"
 heroImage: /images/articles/care-depression/01-1.jpg
 heroImageAlt: "介護うつ_アイキャッチ画像"

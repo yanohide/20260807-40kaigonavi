@@ -2,6 +2,7 @@
 title: "認知症は治療できる？完治困難でも進行を遅らせる3つの方法と相談先"
 slug: dementia-treatment-method
 publishedAt: "2025-12-12"
+updatedAt: "2026-10-05"
 excerpt: "認知症治療の現状と進行抑制の方法、相談先を整理し、家族が取れる行動を具体的に紹介。"
 heroImage: /images/articles/dementia-treatment-method/01-1-1.jpg
 heroImageAlt: "認知症治療のイメージ"

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 
-import { DraftModeBanner } from "@/components/DraftModeBanner";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -68,7 +67,6 @@ export default function RootLayout({
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
-        <DraftModeBanner />
         <GoogleAnalytics />
       </body>
     </html>

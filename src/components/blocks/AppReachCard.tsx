@@ -8,7 +8,7 @@ import type {
   AppReachCardBlock,
   AppReachStoreBadge,
 } from "@/lib/promoteAppReachBlocks";
-import { urlForImage } from "@/sanity/lib/image";
+import { imageSrc } from "@/lib/image";
 
 type ImageBlock = {
   _key?: string;
@@ -18,16 +18,6 @@ type ImageBlock = {
     metadata?: { dimensions?: { width?: number; height?: number } };
   };
 };
-
-function resolveImageSrc(image?: ImageBlock | null): string | null {
-  if (!image) return null;
-  const sanitySrc = urlForImage(image)?.width(256).height(256).url() ?? null;
-  const externalSrc =
-    typeof image.src === "string" && /^https?:\/\//i.test(image.src)
-      ? image.src
-      : null;
-  return sanitySrc || externalSrc;
-}
 
 const inlinePortableComponents = {
   block: {
@@ -53,13 +43,12 @@ function AppReachImage({
   height: number;
   href?: string;
 }) {
-  const src = resolveImageSrc(image);
+  const src = imageSrc(image);
   if (!src || !image) return null;
   const alt = image.alt || "";
-  const sanitySrc = urlForImage(image)?.width(width).height(height).url();
-  const img = sanitySrc ? (
+  const img = src.startsWith("/") ? (
     <Image
-      src={sanitySrc}
+      src={src}
       alt={alt}
       width={width}
       height={height}

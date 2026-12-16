@@ -4,7 +4,6 @@ import {
 } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
 import { toPlainText } from "@portabletext/toolkit";
-import type { SanityImageSource } from "@sanity/image-url";
 import Image from "next/image";
 
 import { nestedPortableComponents } from "@/components/portableText/baseComponents";
@@ -14,7 +13,7 @@ import {
   OPERATOR_PROFILE_LINES,
   OPERATOR_PROFILE_NAME,
 } from "@/lib/operatorProfile";
-import { urlForImage } from "@/sanity/lib/image";
+import { imageSrc, type LocalImage } from "@/lib/image";
 
 export type TitledFrameStyle = "band" | "edge" | "worry";
 
@@ -23,7 +22,7 @@ export type TitledFrameValue = {
   style?: TitledFrameStyle | "info" | "warning" | "memo";
   body?: PortableTextBlock[];
   /** 右半分に表示する丸アイコン（プロフィール枠など） */
-  avatar?: SanityImageSource | null;
+  avatar?: LocalImage | null;
   /** 丸アイコン下の名前など */
   avatarCaption?: string | null;
 };
@@ -48,14 +47,11 @@ function FrameAvatar({
   caption,
   forceLocalYanohide = false,
 }: {
-  avatar: SanityImageSource;
+  avatar: LocalImage;
   caption?: string | null;
   forceLocalYanohide?: boolean;
 }) {
-  const sanitySrc =
-    urlForImage(avatar)?.width(AVATAR_SIZE * 2).height(AVATAR_SIZE * 2).url() ??
-    null;
-  const src = forceLocalYanohide ? OPERATOR_AVATAR : sanitySrc;
+  const src = forceLocalYanohide ? OPERATOR_AVATAR : imageSrc(avatar);
   if (!src) return null;
 
   return (

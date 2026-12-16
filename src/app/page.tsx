@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { OperatorProfileWidget } from "@/components/OperatorProfileWidget";
-import { PostCard, type PostCardItem } from "@/components/PostCard";
+import { PostCard } from "@/components/PostCard";
 import { SidebarPostPanel } from "@/components/SidebarPostPanel";
 import { SidebarSearchForm } from "@/components/SidebarSearchForm";
 import {
@@ -11,17 +11,11 @@ import {
   HOME_RECOMMENDED_POST_SLUGS,
   pickPostsBySlugs,
 } from "@/lib/homeContent";
+import { getAllPosts } from "@/lib/posts";
 import { HUBS } from "@/lib/siteStructure";
-import { sanityFetch } from "@/sanity/lib/client";
-import { POSTS_QUERY } from "@/sanity/lib/queries";
 
-export default async function HomePage() {
-  const posts = await sanityFetch<PostCardItem[]>({
-    query: POSTS_QUERY,
-    // ビルド時に Sanity 公開記事を取得。Sanity で非公開にしたあとは再ビルド（git push）が必要。2026-08-05
-    revalidate: false,
-    fallback: [],
-  });
+export default function HomePage() {
+  const posts = getAllPosts();
 
   const latest = posts.slice(0, 6);
   const popularPosts = pickPostsBySlugs(posts, HOME_POPULAR_POST_SLUGS);
@@ -47,8 +41,7 @@ export default async function HomePage() {
             <h2 className="section-heading">新着記事</h2>
             {latest.length === 0 ? (
               <p className="tracking-[0.06em] text-[var(--color-muted)]">
-                まだ記事がありません。Sanity Studio で投稿するか、upload:sanity-publish
-                で追加してください。
+                まだ記事がありません。
               </p>
             ) : (
               <div className="post-card-grid post-card-grid--home">

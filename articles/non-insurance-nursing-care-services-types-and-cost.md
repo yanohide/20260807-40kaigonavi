@@ -2,6 +2,7 @@
 title: "介護保険外サービスとは？種類と費用相場｜事業所選びが重要！"
 slug: non-insurance-nursing-care-services-types-and-cost
 publishedAt: "2025-12-12"
+updatedAt: "2026-10-05"
 excerpt: "介護保険の対象外として提供される介護保険外サービスの概要、具体例と費用相場、保険サービスとの組み合わせ、事業所選びのポイントを解説。"
 heroImage: /images/articles/non-insurance-nursing-care-services-types-and-cost/01-1.jpg
 heroImageAlt: "介護保険外サービスのイメージ"

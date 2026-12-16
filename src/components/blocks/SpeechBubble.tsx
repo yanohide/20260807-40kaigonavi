@@ -1,17 +1,16 @@
 import Image from "next/image";
-import type { SanityImageSource } from "@sanity/image-url";
 
 import {
   isOperatorSpeechSpeaker,
   OPERATOR_AVATAR,
   operatorSpeechDisplayName,
 } from "@/lib/operatorProfile";
-import { urlForImage } from "@/sanity/lib/image";
+import { imageSrc, type LocalImage } from "@/lib/image";
 
 export type SpeechBubbleValue = {
   _key?: string;
   speaker?: string | null;
-  icon?: SanityImageSource | null;
+  icon?: LocalImage | null;
   position?: "left" | "right";
   text?: string;
 };
@@ -47,12 +46,9 @@ export function SpeechBubble({ value }: { value?: SpeechBubbleValue }) {
   const isOperator = isOperatorSpeechSpeaker(value?.speaker, value?.position);
   const speaker = operatorSpeechDisplayName(value?.speaker, value?.position);
   const isRight = isOperator || value?.position === "right";
-  const sanityIconUrl =
-    urlForImage(icon)?.width(ICON_SIZE * 2).height(ICON_SIZE * 2).fit("crop").url() ??
-    null;
   const iconUrl = isOperator
     ? OPERATOR_AVATAR
-    : sanityIconUrl || defaultAvatarFor(value);
+    : imageSrc(icon) || defaultAvatarFor(value);
 
   return (
     <div

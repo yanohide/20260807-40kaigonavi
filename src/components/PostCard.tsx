@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { formatDateJa } from "@/lib/formatDate";
-import { localSrcOf, urlForImage } from "@/sanity/lib/image";
+import { imageSrc, type LocalImage } from "@/lib/image";
 
 export type PostCardItem = {
   _id: string;
@@ -9,11 +9,7 @@ export type PostCardItem = {
   slug: { current: string };
   publishedAt?: string;
   excerpt?: string;
-  heroImage?: {
-    asset?: { _ref?: string };
-    src?: string;
-    alt?: string;
-  } | null;
+  heroImage?: LocalImage | null;
 };
 
 export function PostCard({
@@ -25,10 +21,7 @@ export function PostCard({
 }) {
   const imageWidth = compact ? 420 : 640;
   const imageHeight = compact ? 236 : 360;
-  const imageUrl = post.heroImage
-    ? (localSrcOf(post.heroImage) ??
-      urlForImage(post.heroImage)?.width(imageWidth).height(imageHeight).url())
-    : null;
+  const imageUrl = imageSrc(post.heroImage);
 
   return (
     <Link href={`/posts/${post.slug.current}`} className="post-card">

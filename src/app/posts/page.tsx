@@ -1,22 +1,10 @@
 import Link from "next/link";
 
 import { formatDateJa } from "@/lib/formatDate";
-import { sanityFetch } from "@/sanity/lib/client";
-import { POSTS_QUERY } from "@/sanity/lib/queries";
+import { getAllPosts } from "@/lib/posts";
 
-type PostListItem = {
-  _id: string;
-  title: string;
-  slug: { current: string };
-  publishedAt?: string;
-};
-
-export default async function PostsPage() {
-  const posts = await sanityFetch<PostListItem[]>({
-    query: POSTS_QUERY,
-    revalidate: false,
-    fallback: [],
-  });
+export default function PostsPage() {
+  const posts = getAllPosts();
 
   return (
     <div className="page-shell">

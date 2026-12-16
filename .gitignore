@@ -48,3 +48,11 @@ articles/_rebuild-images-log.jsonl
 articles/_rebuild-md-out.txt
 articles/_migrate-batch-log.jsonl
 articles/_tmp-*
+/.publish-desk/
+
+# articles/*.md から自動生成
+/src/generated/
+
+# Sanity 退避データ（手元保管用）
+/_sanity-backup/
+/.sanity/

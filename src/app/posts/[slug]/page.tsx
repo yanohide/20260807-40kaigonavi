@@ -1,37 +1,14 @@
-import type { PortableTextBlock } from "@portabletext/react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 
 import { PostBody } from "@/components/PostBody";
 import { formatDateJa } from "@/lib/formatDate";
-import { sanityFetch } from "@/sanity/lib/client";
-import { localSrcOf, urlForImage } from "@/sanity/lib/image";
-import { POST_QUERY, POST_SLUGS_QUERY } from "@/sanity/lib/queries";
+import { imageSrc } from "@/lib/image";
+import { getAllPosts, getPostBySlug } from "@/lib/posts";
 
-type Post = {
-  _id: string;
-  title: string;
-  slug: { current: string };
-  publishedAt?: string;
-  excerpt?: string;
-  heroImage?: {
-    asset?: { _ref?: string };
-    alt?: string;
-  } | null;
-  body?: PortableTextBlock[];
-};
-
-type SlugRow = { slug: string };
-
-export async function generateStaticParams() {
-  const slugs = await sanityFetch<SlugRow[]>({
-    query: POST_SLUGS_QUERY,
-    revalidate: false,
-    fallback: [],
-  });
-
-  return slugs.map(({ slug }) => ({ slug }));
+export function generateStaticParams() {
+  return getAllPosts().map((post) => ({ slug: post.slug.current }));
 }
 
 export async function generateMetadata({
@@ -40,12 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await sanityFetch<Post | null>({
-    query: POST_QUERY,
-    params: { slug },
-    revalidate: false,
-    fallback: null,
-  });
+  const post = getPostBySlug(slug);
 
   if (!post) return { title: "記事が見つかりません" };
 
@@ -61,12 +33,7 @@ export default async function PostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await sanityFetch<Post | null>({
-    query: POST_QUERY,
-    params: { slug },
-    revalidate: false,
-    fallback: null,
-  });
+  const post = getPostBySlug(slug);
 
   // notFound() は Turbopack 開発時に Performance.measure の負時刻エラーを
   // 誘発しやすいため、同一ページ内で不足表示にする。
@@ -87,10 +54,7 @@ export default async function PostPage({
     );
   }
 
-  const heroUrl =
-    localSrcOf(post.heroImage) ??
-    urlForImage(post.heroImage)?.width(1200).height(675).fit("crop").url() ??
-    null;
+  const heroUrl = imageSrc(post.heroImage);
 
   return (
     <article className="page-shell article-shell">

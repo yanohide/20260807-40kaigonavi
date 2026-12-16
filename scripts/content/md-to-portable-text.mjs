@@ -1,5 +1,5 @@
 /**
- * Markdown → cryptoblog Sanity Portable Text
+ * Markdown → Portable Text（記事ページの描画用データ）
  *
  * 対応表:
  * 1. :::speech → speechBubble（左=質問者 / 右=ヤノヒデ）
@@ -8,15 +8,13 @@
  * 3. GFM 表 → table
  * 4. ## よくある質問 配下の ### → qaBlock
  * 5. 太字・リンク・見出し → block
- * 6. ![alt](url) → image（入稿時に Sanity asset 化。失敗時のみリンクへフォールバック）
+ * 6. ![alt](url) → image（public/ 配下のローカル画像。外部 URL はそのまま表示）
  * 7. アフィ CTA（例: クリプタクトを無料で試す）→ customButton
  * 8. あわせて読みたい + 画像 + リンク行 → relatedArticleCard
  * 9. アプリーチ（アイコン＋アプリ名＋クレジット＋ストアバッジ）→ appReachCard
  */
 
-import { randomUUID } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { createHash } from "node:crypto";
 import { markdownToPortableText } from "@portabletext/markdown";
 import { toPlainText } from "@portabletext/toolkit";
 import {
@@ -26,15 +24,22 @@ import {
   promoteAppReachBlocksPortableText,
 } from "./app-reach-utils.mjs";
 
-const key = () => randomUUID().replace(/-/g, "").slice(0, 12);
+/** 同じ原稿なら毎回同じキーになるよう、記事ごとに連番から作る */
+let keySeed = "";
+let keySeq = 0;
+const key = () =>
+  createHash("sha1")
+    .update(`${keySeed}:${keySeq++}`)
+    .digest("hex")
+    .slice(0, 12);
 
-/** ローカル既定アイコン（入稿時に Sanity asset 化） */
+/** 既定アイコン */
 const QUESTIONER_AVATAR_FILES = [
-  "public/avatars/questioner-a.png",
-  "public/avatars/questioner-b.png",
-  "public/avatars/questioner-c.png",
+  "/avatars/questioner-a.png",
+  "/avatars/questioner-b.png",
+  "/avatars/questioner-c.png",
 ];
-const OPERATOR_AVATAR_FILE = "public/avatars/hiyoko-ninja.png";
+const OPERATOR_AVATAR_FILE = "/avatars/hiyoko-ninja.png";
 
 function hashPick(seed, modulo) {
   let h = 0;
@@ -1681,65 +1686,29 @@ function imageSrcOf(node) {
 }
 
 /**
- * 外部／相対パス画像を Sanity asset に上げ、image ブロックへ。
- * client が無い・失敗時はリンク段落へフォールバック。
- * あわせて「block の children に block」を平坦化する。
+ * 原稿の画像指定をサイトで使う src にそろえる。
+ * "public/avatars/a.png" と "/avatars/a.png" は同じ意味。外部 URL はそのまま。
  */
-async function normalizeImages(blocks, options = {}) {
-  const { client = null, baseDir = process.cwd() } = options;
-  if (!Array.isArray(blocks)) return blocks;
+function toSiteSrc(src) {
+  return String(src).trim().replace(/^(?:\.\/)?public\//, "/");
+}
 
-  const cache = new Map();
+function localImage(src, alt) {
+  return { _type: "image", src: toSiteSrc(src), alt };
+}
+
+/**
+ * 画像を image ブロックへそろえ、「block の children に block」を平坦化する。
+ */
+async function normalizeImages(blocks) {
+  if (!Array.isArray(blocks)) return blocks;
 
   async function toAssetImage(node) {
     const src = imageSrcOf(node);
     if (!src || isTrackingImageUrl(src) || isDecorativeSkipImageUrl(src)) {
       return null;
     }
-    if (node.asset) {
-      return {
-        _type: "image",
-        // 同一 asset でも出現ごとにユニークな key が必要（React / PortableText）
-        _key: key(),
-        asset: node.asset,
-        alt: node.alt || "",
-      };
-    }
-    // /images/... （public 配下のローカルパス）は Sanity へアップロードせず
-    // そのまま src として保持する（レンダラー側でローカル配信する）。
-    if (src.startsWith("/")) {
-      return {
-        _type: "image",
-        _key: key(),
-        src,
-        alt: node.alt || "",
-      };
-    }
-    if (!client) return null;
-
-    let assetRef = cache.get(src);
-    if (assetRef === null) return null;
-    if (!assetRef) {
-      try {
-        const asset = await uploadImageAsset(client, src, baseDir);
-        assetRef = { _type: "reference", _ref: asset._id };
-        cache.set(src, assetRef);
-        console.log(`  image: uploaded ${src.slice(0, 80)}`);
-      } catch (err) {
-        console.warn(
-          `  image: upload failed ${src.slice(0, 80)} (${err?.message || err})`,
-        );
-        cache.set(src, null);
-        return null;
-      }
-    }
-
-    return {
-      _type: "image",
-      _key: key(),
-      asset: assetRef,
-      alt: node.alt || "",
-    };
+    return { ...localImage(src, node.alt || ""), _key: key() };
   }
 
   async function walk(nodes) {
@@ -1852,190 +1821,67 @@ function flattenBlockquotes(blocks) {
   });
 }
 
-export async function uploadImageAsset(client, src, baseDir = process.cwd()) {
-  let buffer;
-  let filename = "image";
-  if (/^https?:\/\//i.test(src)) {
-    const res = await fetch(src);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    buffer = Buffer.from(await res.arrayBuffer());
-    try {
-      const u = new URL(src);
-      filename = u.pathname.split("/").pop() || "image";
-      filename =
-        decodeURIComponent(filename).replace(/[^a-zA-Z0-9._-]/g, "_") ||
-        "image";
-    } catch {
-      /* ignore */
-    }
-  } else {
-    const path = resolve(baseDir, src);
-    if (!existsSync(path)) throw new Error(`ファイルなし: ${path}`);
-    buffer = readFileSync(path);
-    filename = src.split(/[/\\]/).pop() || "image";
-  }
-  return client.assets.upload("image", buffer, { filename });
-}
-
-/**
- * /images/... （public 配下のローカルパス）はアップロードせず src パススルー、
- * それ以外は Sanity へアップロードして asset 参照を返す。
- */
-async function uploadOrLocalImage(client, src, baseDir, alt) {
-  if (src.startsWith("/")) {
-    return { _type: "image", src, alt };
-  }
-  const asset = await uploadImageAsset(client, src, baseDir);
-  return {
-    _type: "image",
-    asset: { _type: "reference", _ref: asset._id },
-    alt,
-  };
-}
-
-/** speechBubble に話し手別アイコン（Sanity asset）を付与。質問者は3種を順に割り当て */
-async function attachSpeechIcons(blocks, client, baseDir) {
-  const cache = new Map();
+/** 吹き出し・カード類に画像を付ける。質問者アイコンは3種を順に割り当て */
+function attachImages(blocks) {
   let questionerSeq = 0;
 
-  async function uploadCached(rel, alt) {
-    if (cache.has(rel)) return cache.get(rel);
-    const asset = await uploadImageAsset(client, rel, baseDir);
-    const icon = {
-      _type: "image",
-      asset: { _type: "reference", _ref: asset._id },
-      alt,
-    };
-    cache.set(rel, icon);
-    return icon;
-  }
-
-  async function iconFor(node) {
+  function iconFor(node) {
     if (node.speaker === "ヤノヒデ" || node.speaker === "ひよこ忍者") {
-      return uploadCached(OPERATOR_AVATAR_FILE, "ひよこ忍者");
+      return localImage(OPERATOR_AVATAR_FILE, "ひよこ忍者");
     }
-    // 出現順で a→b→c→a…（見た目はランダム感、記事内で3種が均等に出る）
     const idx = questionerSeq % QUESTIONER_AVATAR_FILES.length;
     questionerSeq += 1;
-    const rel = QUESTIONER_AVATAR_FILES[idx];
-    return uploadCached(rel, `質問者-${idx + 1}`);
+    return localImage(QUESTIONER_AVATAR_FILES[idx], `質問者-${idx + 1}`);
   }
 
-  async function walk(nodes) {
+  function walk(nodes) {
     if (!Array.isArray(nodes)) return nodes;
-    const out = [];
-    for (const node of nodes) {
-      if (!node || typeof node !== "object") {
-        out.push(node);
-        continue;
-      }
-      let next = { ...node };
+    return nodes.map((node) => {
+      if (!node || typeof node !== "object") return node;
+      const next = { ...node };
       if (next._type === "speechBubble") {
-        next.icon = await iconFor(next);
+        next.icon = iconFor(next);
       }
-      if (next._type === "titledFrame" && next.avatarSrc && !next.avatar) {
-        const src = String(next.avatarSrc);
-        try {
-          next.avatar = await uploadOrLocalImage(client, src, baseDir, "ヤノヒデ");
-        } catch (err) {
-          console.warn(
-            `  titledFrame avatar upload failed: ${src} (${err?.message || err})`,
-          );
-        }
+      if (next._type === "titledFrame" && next.avatarSrc) {
+        next.avatar = localImage(next.avatarSrc, "ヤノヒデ");
         delete next.avatarSrc;
       }
-      if (next._type === "servicePromoCard" && next.iconSrc && !next.icon) {
-        const src = String(next.iconSrc);
-        const alt = String(next.iconAlt || next.title || "");
-        try {
-          next.icon = await uploadOrLocalImage(client, src, baseDir, alt);
-        } catch (err) {
-          console.warn(
-            `  servicePromoCard icon upload failed: ${src} (${err?.message || err})`,
-          );
-          next.icon = { _type: "image", src, alt };
-        }
+      if (
+        (next._type === "servicePromoCard" || next._type === "appReachCard") &&
+        next.iconSrc
+      ) {
+        next.icon = localImage(next.iconSrc, String(next.iconAlt || next.title || ""));
         delete next.iconSrc;
         delete next.iconAlt;
       }
-      if (next._type === "relatedArticleCard" && next.imageSrc && !next.image) {
-        const src = String(next.imageSrc);
-        try {
-          next.image = await uploadOrLocalImage(
-            client,
-            src,
-            baseDir,
-            next.title || "",
-          );
-        } catch (err) {
-          console.warn(
-            `  relatedArticleCard image upload failed: ${src} (${err?.message || err})`,
-          );
-          next.image = { _type: "image", src, alt: next.title || "" };
-        }
+      if (next._type === "relatedArticleCard" && next.imageSrc) {
+        next.image = localImage(next.imageSrc, next.title || "");
         delete next.imageSrc;
       }
-      if (next._type === "appReachCard") {
-        if (next.iconSrc && !next.icon) {
-          const src = String(next.iconSrc);
-          const alt = String(next.iconAlt || next.title || "");
-          try {
-            next.icon = await uploadOrLocalImage(client, src, baseDir, alt);
-          } catch (err) {
-            console.warn(
-              `  appReachCard icon upload failed: ${src} (${err?.message || err})`,
-            );
-            next.icon = { _type: "image", src, alt };
-          }
-          delete next.iconSrc;
-          delete next.iconAlt;
-        }
-        if (Array.isArray(next.storeBadges)) {
-          next.storeBadges = await Promise.all(
-            next.storeBadges.map(async (badge) => {
-              if (!badge?.imageSrc || badge.image) {
-                const copy = { ...badge };
-                delete copy.imageSrc;
-                return copy;
-              }
-              const src = String(badge.imageSrc);
-              try {
-                const image = await uploadOrLocalImage(client, src, baseDir, "");
-                return { url: badge.url, image };
-              } catch (err) {
-                console.warn(
-                  `  appReachCard store badge upload failed: ${src} (${err?.message || err})`,
-                );
-                return {
-                  url: badge.url,
-                  image: { _type: "image", src, alt: "" },
-                };
-              }
-            }),
-          );
-        }
-      }
-      if (Array.isArray(next.body)) next.body = await walk(next.body);
-      if (Array.isArray(next.answer)) next.answer = await walk(next.answer);
-      if (Array.isArray(next.items)) {
-        next.items = await Promise.all(
-          next.items.map(async (it) =>
-            it && typeof it === "object"
-              ? { ...it, answer: await walk(it.answer || []) }
-              : it,
-          ),
+      if (next._type === "appReachCard" && Array.isArray(next.storeBadges)) {
+        next.storeBadges = next.storeBadges.map(({ imageSrc, ...badge }) =>
+          imageSrc ? { ...badge, image: localImage(imageSrc, "") } : badge,
         );
       }
-      out.push(next);
-    }
-    return out;
+      if (Array.isArray(next.body)) next.body = walk(next.body);
+      if (Array.isArray(next.answer)) next.answer = walk(next.answer);
+      if (Array.isArray(next.items)) {
+        next.items = next.items.map((it) =>
+          it && typeof it === "object"
+            ? { ...it, answer: walk(it.answer || []) }
+            : it,
+        );
+      }
+      return next;
+    });
   }
 
   return walk(blocks);
 }
 
 export async function mdToPortableText(markdown, options = {}) {
-  const { client, baseDir = process.cwd() } = options;
+  keySeed = options.seed ?? "";
+  keySeq = 0;
   if (!markdown || !markdown.trim()) {
     return [];
   }
@@ -2062,15 +1908,11 @@ export async function mdToPortableText(markdown, options = {}) {
 
   blocks = extractQaBlocks(blocks);
   blocks = extractNamedH3Accordions(blocks);
-  blocks = await normalizeImages(blocks, { client, baseDir });
+  blocks = await normalizeImages(blocks);
   blocks = flattenBlockquotes(blocks);
   // 「」等で残った **…** を strong マークへ
   blocks = fixLiteralBoldInBlocks(blocks);
   blocks = promoteAppReachBlocksPortableText(blocks, (i) => key());
 
-  if (client) {
-    blocks = await attachSpeechIcons(blocks, client, baseDir);
-  }
-
-  return blocks;
+  return attachImages(blocks);
 }

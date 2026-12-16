@@ -1,30 +1,19 @@
 import { PortableText } from "@portabletext/react";
 import type { PortableTextBlock } from "@portabletext/types";
-import type { SanityImageSource } from "@sanity/image-url";
 import Image from "next/image";
 
 import { nestedPortableComponents } from "@/components/portableText/baseComponents";
-import { urlForImage } from "@/sanity/lib/image";
+import { imageSrc, type LocalImage } from "@/lib/image";
 
 export type ServicePromoCardValue = {
   title?: string;
-  icon?: SanityImageSource & { alt?: string; src?: string };
+  icon?: LocalImage;
   points?: PortableTextBlock[];
   detailUrl?: string;
   officialUrl?: string;
 };
 
 const ACCENT = "var(--color-accent)";
-
-function resolveIconSrc(icon?: ServicePromoCardValue["icon"]): string | null {
-  if (!icon) return null;
-  const sanitySrc = urlForImage(icon)?.width(240).height(240).url() ?? null;
-  const externalSrc =
-    typeof icon.src === "string" && /^https?:\/\//i.test(icon.src)
-      ? icon.src
-      : null;
-  return sanitySrc || externalSrc;
-}
 
 function PromoButton({
   href,
@@ -74,7 +63,7 @@ export function ServicePromoCard({ value }: { value?: ServicePromoCardValue }) {
   const { title, icon, points, detailUrl, officialUrl } = value ?? {};
   if (!title || !detailUrl || !officialUrl) return null;
 
-  const iconSrc = resolveIconSrc(icon);
+  const iconSrc = imageSrc(icon);
   const iconAlt =
     (typeof icon === "object" && icon && "alt" in icon && icon.alt) || title;
 

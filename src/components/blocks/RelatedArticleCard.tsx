@@ -1,13 +1,11 @@
-import type { SanityImageSource } from "@sanity/image-url";
-
-import { urlForImage } from "@/sanity/lib/image";
+import { imageSrc, type LocalImage } from "@/lib/image";
 
 export type RelatedArticleCardValue = {
   label?: string;
   title?: string;
   url?: string;
   excerpt?: string;
-  image?: (SanityImageSource & { alt?: string; src?: string }) | null;
+  image?: LocalImage | null;
 };
 
 function CheckIcon() {
@@ -39,13 +37,7 @@ export function RelatedArticleCard({
   const { label, title, url, image } = value ?? {};
   if (!title?.trim() || !url?.trim()) return null;
 
-  const sanitySrc =
-    urlForImage(image)?.width(320).height(180).fit("crop").url() ?? null;
-  const externalSrc =
-    typeof image?.src === "string" && /^https?:\/\//i.test(image.src)
-      ? image.src
-      : null;
-  const imageUrl = sanitySrc || externalSrc;
+  const imageUrl = imageSrc(image);
   const alt = image?.alt || title;
   const isInternal = url.startsWith("/");
   const labelText = label?.trim() || "あわせて読みたい";
@@ -66,7 +58,7 @@ export function RelatedArticleCard({
         <div className="related-article-card-inner">
           <div className="related-article-card-media">
             {imageUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- カードは Sanity / 外部 URL 両対応
+              // eslint-disable-next-line @next/next/no-img-element -- カードはローカル / 外部 URL 両対応
               <img src={imageUrl} alt={alt} width={320} height={180} />
             ) : (
               <div

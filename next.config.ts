@@ -35,22 +35,8 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: import.meta.dirname,
   },
-  // Studio 用プレビュー env（npm run studio / sanity.config 向け。本番 Worker には /studio ルートなし）
-  env: {
-    SANITY_STUDIO_PREVIEW_URL:
-      process.env.SANITY_STUDIO_PREVIEW_URL || "http://localhost:3000",
-    SANITY_STUDIO_PREVIEW_SECRET:
-      process.env.SANITY_STUDIO_PREVIEW_SECRET ||
-      process.env.SANITY_PREVIEW_SECRET ||
-      "",
-  },
   images: {
     remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.sanity.io",
-        pathname: "/**",
-      },
       {
         protocol: "https",
         hostname: "sonocafe.xyz",

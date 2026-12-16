@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 
-import { PostCard, type PostCardItem } from "@/components/PostCard";
-import { sanityFetch } from "@/sanity/lib/client";
-import { SEARCH_POSTS_QUERY } from "@/sanity/lib/queries";
+import { PostCard } from "@/components/PostCard";
+import { searchPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "検索結果",
@@ -17,15 +16,7 @@ export default async function SearchPage({
   const { s } = await searchParams;
   const keyword = s?.trim() ?? "";
 
-  const posts =
-    keyword.length > 0
-      ? await sanityFetch<PostCardItem[]>({
-          query: SEARCH_POSTS_QUERY,
-          params: { term: `*${keyword}*` },
-          revalidate: false,
-          fallback: [],
-        })
-      : [];
+  const posts = searchPosts(keyword);
 
   return (
     <div className="page-shell page-shell--wide">

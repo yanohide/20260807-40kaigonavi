@@ -124,7 +124,7 @@ function isEyebrowBlock(block: PtBlock): string | null {
 }
 
 /**
- * Sanity 上で通常リンクのまま残った単独アフィ CTA を
+ * 原稿上で通常リンクのまま残った単独アフィ CTA を
  * customButton ブロックへ昇格（表示側）。
  * 「Coincheckで口座開設をする」等の短い CTA のみ。説明文リンクは対象外。
  */

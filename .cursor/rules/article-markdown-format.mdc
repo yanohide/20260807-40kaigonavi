@@ -6,12 +6,12 @@ alwaysApply: false
 
 # article-markdown-format（cryptoblog）
 
-`articles/` の Markdown を編集・清掃・新規作成するとき、この書式を守る。入稿は `md-to-sanity-decorated-jp` / `wp-to-sanity-migration-jp`。
+`articles/` の Markdown を編集・清掃・新規作成するとき、この書式を守る。記事の正本はこの Markdown、画像は `public/images/articles/<slug>/`。公開手順は `docs/記事の追加と公開手順.md`。
 
 ## Front Matter
 
 必須: `title`, `slug`, `publishedAt`（`YYYY-MM-DD`）  
-推奨: `excerpt`, `heroImage`（画像の https 直 URL）, `heroImageAlt`  
+推奨: `excerpt`, `heroImage`（`/images/articles/<slug>/...`）, `heroImageAlt`  
 ハブ掲載用: `categories` は `src/lib/siteStructure.ts` の `HUBS[].category` と**完全一致**（例: `仮想通貨` / `NFT` / `メタバース` / `DeFi`）
 
 ```yaml
@@ -20,7 +20,7 @@ title: "記事タイトル"
 slug: example-slug
 publishedAt: 2023-11-26
 excerpt: "一覧用の1〜2文"
-heroImage: https://snooks.xsrv.jp/wp-content/uploads/...
+heroImage: /images/articles/example-slug/01.jpg
 heroImageAlt: "短い説明"
 categories:
   - 仮想通貨

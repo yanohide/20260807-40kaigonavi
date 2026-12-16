@@ -2,6 +2,7 @@
 title: "【迷ったらコレ】高齢者見守りサービス18社を比較【2026年版】"
 slug: elderly-care-services-comparison
 publishedAt: "2025-03-08"
+updatedAt: "2026-10-05"
 excerpt: "見守りサービス18社を種類別に比較。費用・特徴・選び方のポイントを表形式で整理。"
 heroImage: /images/hero-elderly-care-services-comparison.jpg
 heroImageAlt: "高齢者見守りサービス比較"

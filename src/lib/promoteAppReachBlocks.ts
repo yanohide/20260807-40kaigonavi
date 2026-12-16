@@ -53,13 +53,13 @@ export type AppReachCardBlock = PortableTextBlock & {
   appReachUrl?: string;
   icon?: ImageBlock;
   storeBadges?: AppReachStoreBadge[];
-  /** @deprecated 表示側フォールバック（旧 Sanity 入稿） */
+  /** @deprecated 表示側フォールバック（旧形式） */
   titleBlock?: PtBlock;
-  /** @deprecated 表示側フォールバック（旧 Sanity 入稿） */
+  /** @deprecated 表示側フォールバック（旧形式） */
   metaBlock?: PtBlock;
-  /** @deprecated 表示側フォールバック（旧 Sanity 入稿） */
+  /** @deprecated 表示側フォールバック（旧形式） */
   storeImages?: ImageBlock[];
-  /** @deprecated 表示側フォールバック（旧 Sanity 入稿） */
+  /** @deprecated 表示側フォールバック（旧形式） */
   storeLinksBlock?: PtBlock;
 };
 
@@ -263,7 +263,7 @@ function tryParseAppReachGroup(
 
 /**
  * WP「アプリーチ」由来の連続ブロックを appReachCard へ正規化（表示側）。
- * Sanity 上で appReachCard 化済みのブロックはそのまま通す。
+ * 変換時に appReachCard 化済みのブロックはそのまま通す。
  */
 export function promoteAppReachBlocks(
   blocks: PortableTextBlock[] | undefined | null,
