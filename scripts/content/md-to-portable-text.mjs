@@ -1557,6 +1557,21 @@ function isQaBoundaryH3(block) {
   );
 }
 
+/** 質問の直後が箇条書きのとき、見出し名の枠が自動で付く。
+ * 質問文の二重表示になるため、質問と同名の枠だけ外して中身を残す。 */
+function unwrapQuestionFrame(blocks, question) {
+  const norm = (s) => String(s || "").replace(/\s+/g, "");
+  const q = norm(question);
+  // 長い見出しは枠のタイトルが「…」で省略される
+  const isQuestion = (title) => {
+    const t = norm(title);
+    return t === q || (t.length > 1 && t.endsWith("…") && q.startsWith(t.slice(0, -1)));
+  };
+  return (blocks || []).flatMap((b) =>
+    b?._type === "titledFrame" && isQuestion(b.title) ? b.body || [] : [b],
+  );
+}
+
 function normalizeAnswerBlocks(blocks) {
   return (blocks || []).map((b) => {
     if (b?._type === "block" && b.style === "blockquote") {
@@ -1610,7 +1625,7 @@ function extractQaBlocks(blocks) {
           _key: key(),
           question: question || "（質問）",
           summary: "",
-          answer: normalizeAnswerBlocks(answer),
+          answer: normalizeAnswerBlocks(unwrapQuestionFrame(answer, question)),
         });
         continue;
       }
