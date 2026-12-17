@@ -4,7 +4,7 @@ globs: articles/**/*.md
 alwaysApply: false
 ---
 
-# article-markdown-format（cryptoblog）
+# article-markdown-format（40歳からの介護ナビ）
 
 `articles/` の Markdown を編集・清掃・新規作成するとき、この書式を守る。記事の正本はこの Markdown、画像は `public/images/articles/<slug>/`。公開手順は `docs/記事の追加と公開手順.md`。
 
@@ -12,18 +12,18 @@ alwaysApply: false
 
 必須: `title`, `slug`, `publishedAt`（`YYYY-MM-DD`）  
 推奨: `excerpt`, `heroImage`（`/images/articles/<slug>/...`）, `heroImageAlt`  
-ハブ掲載用: `categories` は `src/lib/siteStructure.ts` の `HUBS[].category` と**完全一致**（例: `仮想通貨` / `NFT` / `メタバース` / `DeFi`）
+ハブ掲載用: `categories` は `src/lib/siteStructure.ts` の `HUBS[].category` と**完全一致**（`介護の悩み` / `老人ホーム選び` / `高齢者見守り` / `高齢者便利グッズ` / `実家じまい`）
 
 ```yaml
 ---
 title: "記事タイトル"
 slug: example-slug
-publishedAt: 2023-11-26
+publishedAt: "2026-12-17"
 excerpt: "一覧用の1〜2文"
 heroImage: /images/articles/example-slug/01.jpg
 heroImageAlt: "短い説明"
 categories:
-  - 仮想通貨
+  - 介護の悩み
 ---
 ```
 
@@ -46,12 +46,12 @@ categories:
 |---|---|
 | 吹き出し | `:::speech`（閉じ `:::` は単独行）。`speaker` / `side: left\|right` / `tone` |
 | 囲み | `:::titled-box` または `**タイトル**` + 箇条書き |
-| FAQ | `## 質問と回答`（or `よくある質問`）+ 各問 `###`。**FAQ の H2 は消さない** |
+| FAQ | `## よくある質問` + 各問 `###`（`Q.` は付けない）。回答は**箇条書き3つ → 短い補足文**。**FAQ の H2 は消さない** |
 | 関連 | `あわせて読みたい` → 画像 → 記事リンク（この順） |
 
 ```markdown
 :::speech
-speaker: ひよこ忍者
+speaker: ヤノヒデ
 side: right
 tone: sky
 
@@ -68,15 +68,19 @@ tone: sky
 title: サイト運営者の情報
 style: band
 avatar: yanohide
-avatarCaption: ひよこ忍者
+avatarCaption: 矢野英人｜ヤノヒデ
 
-- 本業： 介護施設の職員（歴18年）
-- 副業： AIを活用したブログ運営＆仮想通貨投資で資産運用
-- 資格： 2級FP技能士×ケアマネ
-- ミッション： 学びながら稼ぐ！「AI×仮想通貨」で老後やインフレに備える資産防衛術をお届けします。
-- 一言： 読書好きのアラフィフ2児のパパです。
+- 本業： アラフィフ介護職員（歴18年）
+- 資格： FP2級×ケアマネ
+- 家族： アラフォー2児のパパ
+- ミッション： 40代からの介護・老後の不安を、わかりやすく具体的に解説します。
 :::
 ```
+
+## サムネイル・目次
+
+- `heroImage` の背景は、イラストではなくタイトルにちなんだ写真（FALで生成）にする。文字を顔に重ねない。
+- 目次は書かない。冒頭の目次（h2/h3）と追随する目次（h2のみ）が自動で付く。
 
 ## 禁止
 
