@@ -3,8 +3,8 @@ title: "親の口座凍結とは？認知症で預金が下ろせないときの
 slug: parents-bank-account-frozen
 publishedAt: "2026-12-18"
 excerpt: "認知症で親の判断能力が低下したと銀行が知ると、家族でも預金を下ろせなくなることがあります。凍結されたときの対処法3つと、親が元気なうちにできる備え4つ、2026年の成年後見制度の改正点まで解説します。"
-heroImage: /images/articles/parents-bank-account-frozen/03-hero-still.jpg
-heroImageAlt: "緑のぼかしを背景に、白紙の通帳とカード、杖をついた木の人形を並べた写真に「親の口座が凍結された！今できる対処と備え」の文字"
+heroImage: /images/articles/parents-bank-account-frozen/04-hero-title.jpg
+heroImageAlt: "通帳とキャッシュカードに南京錠と鎖をかけ、高齢者の手が添えられた写真に「親の口座が凍結された！今できる対処と備え」の文字"
 categories:
   - 介護の悩み
 ---

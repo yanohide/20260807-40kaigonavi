@@ -3,8 +3,8 @@ title: "墓じまいの手順｜改葬許可の流れ6ステップと費用の�
 slug: grave-closure
 publishedAt: "2026-12-19"
 excerpt: "墓じまいの手順を、家族での話し合いから改葬許可の申請、新しい納骨先への納骨まで6ステップで解説します。かかる費用の内訳、遺骨の行き先の選び方、離檀料などのトラブルの対処法、親が元気なうちに決めておくことも紹介します。"
-heroImage: /images/articles/grave-closure/01-hero-still.jpg
-heroImageAlt: "緑のぼかしを背景に、白い菊の花と線香、小さな石の置物を並べた写真に「実家の墓じまい 何から始める？手順と費用の内訳」の文字"
+heroImage: /images/articles/grave-closure/02-hero-title.jpg
+heroImageAlt: "花が供えられた墓石が並ぶ明るい墓地の写真に「実家の墓じまい 何から始める？手順と費用の内訳」の文字"
 categories:
   - 実家じまい
 ---
@@ -298,7 +298,7 @@ style: edge
 label: あわせて読みたい
 title: 実家が空き家になったら？管理の方法と費用、放置するリスクと4つの選択肢
 url: /posts/vacant-family-home
-image: /images/articles/vacant-family-home/01-hero-still.jpg
+image: /images/articles/vacant-family-home/02-hero-title.jpg
 :::
 
 ## 墓じまいの相談先

@@ -3,8 +3,8 @@ title: "実家が空き家になったら？管理の方法と費用、放置す
 slug: vacant-family-home
 publishedAt: "2026-12-18"
 excerpt: "親が施設に入るなどして実家が空き家になったときに、最初にやることと管理の方法、放置したときの固定資産税のリスク、残す・貸す・売る・解体するの4つの選択肢、相続登記の義務まで解説します。"
-heroImage: /images/articles/vacant-family-home/01-hero-still.jpg
-heroImageAlt: "緑のぼかしを背景に、小さな木の家の模型と古い鍵を並べた写真に「実家が空き家に どうすればいい？管理の方法と費用」の文字"
+heroImage: /images/articles/vacant-family-home/02-hero-title.jpg
+heroImageAlt: "雨戸を閉め、庭に草が伸びた古い木造の家を道から見た写真に「実家が空き家に どうすればいい？管理の方法と費用」の文字"
 categories:
   - 実家じまい
 ---
@@ -240,7 +240,7 @@ tone: sky
 label: あわせて読みたい
 title: 親の口座凍結とは？認知症で預金が下ろせないときの対処法3つと今できる備え4つ
 url: /posts/parents-bank-account-frozen
-image: /images/articles/parents-bank-account-frozen/03-hero-still.jpg
+image: /images/articles/parents-bank-account-frozen/04-hero-title.jpg
 :::
 
 相続した後に実家を売る場合は、条件を満たすと譲渡所得から最高3,000万円を差し引ける特例があります（[国税庁 No.3306](https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3306.htm)）。
