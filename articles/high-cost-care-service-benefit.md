@@ -4,7 +4,7 @@ slug: high-cost-care-service-benefit
 publishedAt: "2026-12-20"
 excerpt: "介護保険の自己負担が月の上限を超えたときに、超えた分が戻る高額介護サービス費を解説します。所得区分ごとの上限額、対象になる費用とならない費用、申請の流れ、医療費と合わせて戻る合算制度、受け損ねないための注意点まで紹介します。"
 heroImage: /images/articles/high-cost-care-service-benefit/01-hero-title.jpg
-heroImageAlt: "介護サービスの請求書と電卓、通帳が並んだイラストに「高額介護サービス費 払いすぎた分が戻る？上限額と申請の流れ」の文字"
+heroImageAlt: "木の机に書類と電卓、通帳、積み重ねた硬貨が並んだイラストに「高額介護サービス費 払いすぎた分が戻る？上限額と申請の流れ」の文字"
 categories:
   - 介護の悩み
 ---
@@ -53,7 +53,7 @@ tone: sky
 
 ## 高額介護サービス費とは
 
-![介護サービスの請求書と電卓を前に、支払いを計算する手元のイラスト](/images/articles/high-cost-care-service-benefit/04-h2-what-is.jpg)
+![木の机に介護サービスの書類、電卓、通帳、硬貨が並んだイラスト](/images/articles/high-cost-care-service-benefit/04-h2-what-is.jpg)
 
 高額介護サービス費とは、1か月に払った介護サービスの自己負担の合計が上限を超えたとき、**超えた分が払い戻される制度**です。
 
@@ -89,7 +89,7 @@ tone: sky
 
 ## 自己負担の上限額
 
-![上限の線が引かれた棒グラフと、電卓と通帳のイラスト](/images/articles/high-cost-care-service-benefit/05-h2-limit.jpg)
+![高さの違う硬貨の山と、上限の高さに渡した赤い縁の透明な板。板より上の硬貨が透けて見えるイラスト](/images/articles/high-cost-care-service-benefit/05-h2-limit.jpg)
 
 1か月の上限額は、世帯の所得によって決まります。
 
@@ -118,7 +118,7 @@ tone: sky
 
 ## 対象になる費用・ならない費用
 
-![施設の食事のトレーと、介護用の手すりのイラスト](/images/articles/high-cost-care-service-benefit/06-h2-covered.jpg)
+![お盆に載ったご飯とみそ汁とおかずの食事と、利用料のお知らせの書類のイラスト](/images/articles/high-cost-care-service-benefit/06-h2-covered.jpg)
 
 高額介護サービス費の対象は、介護保険のサービスにかかった自己負担です。
 
@@ -159,7 +159,7 @@ tone: sky
 
 ## 払い戻しの受け方
 
-![郵便受けから封筒を取り出す手のイラスト](/images/articles/high-cost-care-service-benefit/07-h2-apply.jpg)
+![郵便受けの差し入れ口に、窓付きの封筒と茶封筒が差し込まれたイラスト](/images/articles/high-cost-care-service-benefit/07-h2-apply.jpg)
 
 高額介護サービス費は、**申請しないと受け取れません**。
 
@@ -192,7 +192,7 @@ style: band
 
 ## 医療費と合わせて戻る「高額医療・高額介護合算制度」
 
-![病院の領収書と介護サービスの領収書を左右に並べたイラスト](/images/articles/high-cost-care-service-benefit/08-h2-gassan.jpg)
+![医療の領収書と介護の利用料の書類の束の間にプラスの記号を置き、手前に電卓と硬貨を並べたイラスト](/images/articles/high-cost-care-service-benefit/08-h2-gassan.jpg)
 
 医療費と介護費の両方がかかる世帯には、もう一つ使える制度があります。
 
@@ -219,7 +219,7 @@ style: band
 
 ## 払い戻しを受け損ねないための注意点
 
-![引き出しにしまわれた未開封の封筒を手に取るイラスト](/images/articles/high-cost-care-service-benefit/09-h2-caution.jpg)
+![引き出しにしまわれたままの未開封の封筒と、期限を表す砂時計のイラスト](/images/articles/high-cost-care-service-benefit/09-h2-caution.jpg)
 
 高額介護サービス費は、条件に当てはまっても、手続きをしなければ戻りません。
 

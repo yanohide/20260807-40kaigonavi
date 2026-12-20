@@ -151,7 +151,7 @@ style: band
 
 ## 配食サービスでの安否確認
 
-![玄関先で、お弁当の入った袋を手渡す手元の写真](/images/articles/municipal-elderly-monitoring/06-h2-meal.jpg)
+![玄関の上がり框に届いた、ふろしき包みのお弁当と配食の容器のイラスト](/images/articles/municipal-elderly-monitoring/06-h2-meal.jpg)
 
 食事を届けるときに安否を確かめる、配食サービスを行う自治体もあります。
 
@@ -188,7 +188,7 @@ style: band
 
 ## 自治体の見守りサービスの申し込み方
 
-![役所の相談窓口で、書類を前に職員と話す家族の手元の写真](/images/articles/municipal-elderly-monitoring/08-h2-apply.jpg)
+![机の上に置いた申込書とペン、朱肉と印鑑、老眼鏡のイラスト](/images/articles/municipal-elderly-monitoring/08-h2-apply.jpg)
 
 自治体の見守りサービスは、親が住んでいる市区町村に申し込みます。
 
