@@ -45,7 +45,7 @@ export function operatorSpeechDisplayName(
 
 export const OPERATOR_PROFILE_LINES = [
   "本業： アラフィフ介護職員（歴18年）",
-  "資格： FP2級×ケアマネ",
+  "資格： 理学療法士×FP2級×ケアマネ",
   "家族： アラフォー2児のパパ",
   "ミッション： 40代からの介護・老後の不安を、わかりやすく具体的に解説します。",
 ] as const;
